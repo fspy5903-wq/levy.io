@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basketball Highlight</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fadeInUp {
+      animation: fadeInUp 1s ease-out forwards;
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("animate-fadeInUp");
+          }
+        });
+      });
+
+      document.querySelectorAll(".fade-in").forEach((el) => {
+        observer.observe(el);
+      });
+    });
+  </script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- Highlight Section with Animation -->
+  <section id="highlight" class="py-20 bg-gray-100 px-6 fade-in">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-bold mb-6">Basketball Highlight</h2>
+      <p class="text-lg">
+        In an exhilarating game last week, our team managed to clinch a thrilling victory with a last-second buzzer-beater.
+        The energy in the arena was electric as fans cheered for their favorite players.
+        This match will surely be remembered as one of the most exciting moments in our basketball journey.
+      </p>
+    </div>
+  </section>
+
+</body>
+</html>
